@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:418ed06209e2700a15275756567c98bfd9885abb80e6d64de767aa4f57cf0c6e AS builder
+FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:ad1d0d6e707e674b5c85c0f0e2523dda96eddd6a495058282b4cc943b99c850e AS builder
 
 USER 0
 RUN python3 -m venv /opt/venv
