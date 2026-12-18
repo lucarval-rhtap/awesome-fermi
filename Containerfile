@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:418ed06209e2700a15275756567c98bfd9885abb80e6d64de767aa4f57cf0c6e AS builder
+FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:e0fba4ae669a81e19856ca67fcac8c7a9b90deebce07a5c7939a54ed58de2c1a AS builder
 
 USER 0
 RUN python3 -m venv /opt/venv
@@ -13,7 +13,7 @@ COPY pyproject.toml .
 COPY src/ src/
 RUN --mount=type=secret,id=netrc,target=$HOME/.netrc pip3 install --no-cache-dir --no-deps .
 
-FROM registry.access.redhat.com/hi/python:3.12@sha256:aab4f05539f774dd5d2cd487f553f982bb44fcfed1a627ef636cbd3ebd549a57
+FROM registry.access.redhat.com/hi/python:3.15@sha256:ed7849ec1e28bdb14082aff8f07b2d948ee454ba55ed056533c1750685cceda5
 
 COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH" \
